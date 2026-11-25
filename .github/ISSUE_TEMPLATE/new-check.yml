@@ -1,0 +1,22 @@
+name: New check
+description: Suggest a vulnerability Exploitless should look for
+labels: ["new check"]
+body:
+  - type: input
+    id: name
+    attributes: { label: Vulnerability, placeholder: "e.g. Supabase storage bucket listing enabled" }
+    validations: { required: true }
+  - type: textarea
+    id: exploit
+    attributes: { label: How it's exploited, description: One or two sentences. No working payloads. }
+    validations: { required: true }
+  - type: textarea
+    id: detect
+    attributes: { label: How to detect it in code, description: "File patterns, function names, config keys an agent can search for" }
+    validations: { required: true }
+  - type: textarea
+    id: fix
+    attributes: { label: The secure fix, description: The concrete pattern, per stack if it differs }
+  - type: input
+    id: incident
+    attributes: { label: Real-world incident (optional), placeholder: Link to a write-up }

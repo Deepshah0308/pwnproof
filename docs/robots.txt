@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://Deepshah0308.github.io/exploitless/sitemap.xml

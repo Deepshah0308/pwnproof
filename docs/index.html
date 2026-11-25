@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploitless — free security audit skill for vibe-coded apps (Claude Code, Codex, Cursor, Lovable)</title>
+<meta name="description" content="Exploitless is a free, open-source AI agent skill that audits apps built with Claude Code, Codex, Cursor, Lovable, Bolt and v0 for security vulnerabilities: 115 checks for IDOR, leaked API keys, Supabase RLS, Stripe webhooks, prompt injection and more. Then it fixes them.">
+<link rel="canonical" href="https://Deepshah0308.github.io/exploitless/">
+<meta name="theme-color" content="#eef1f5">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exploitless — find the holes in your AI-built app before someone else does">
+<meta property="og:description" content="Free agent skill: 115 security checks for vibe-coded apps, every finding proven with a file and line, fixed Critical-first. Works in Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenClaw, Hermes, Lovable and Bolt.">
+<meta property="og:url" content="https://Deepshah0308.github.io/exploitless/">
+<meta property="og:image" content="https://Deepshah0308.github.io/exploitless/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Exploitless",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS, Linux, Windows",
+  "description": "Open-source agent skill that audits vibe-coded and AI-built web apps for security vulnerabilities with 115 evidence-backed checks and fixes them in severity order.",
+  "url": "https://Deepshah0308.github.io/exploitless/",
+  "codeRepository": "https://github.com/Deepshah0308/exploitless",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is my vibe-coded app secure?", "acceptedAnswer": {"@type": "Answer", "text": "Apps built with AI tools usually ship with the same handful of holes: secret keys in the browser bundle, database tables without row level security, payment webhooks that are not verified, prices trusted from the browser, and API routes that never check who is calling. Exploitless checks for these and 110 more, proves each finding with a file and line, and fixes them."}},
+    {"@type": "Question", "name": "Which AI coding tools does Exploitless work with?", "acceptedAnswer": {"@type": "Answer", "text": "It is a standard Agent Skill (SKILL.md), so it runs natively in Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, OpenClaw, Hermes Agent, Cline, OpenCode and Kiro. Windsurf gets a workflow file, and Lovable, Bolt, v0, Replit and Base44 get a compact version you paste into their skills or project instructions."}},
+    {"@type": "Question", "name": "Does Exploitless send my code anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a set of instructions and checklists. Your own agent reads your code locally, or wherever you already run it. There is no server, account or telemetry."}},
+    {"@type": "Question", "name": "Will it break my app while fixing things?", "acceptedAnswer": {"@type": "Answer", "text": "It fixes one category at a time, runs your build and tests after each, makes the smallest correct change, and asks before migrations, auth changes or git history rewrites. It never fixes a problem by turning a security control off."}},
+    {"@type": "Question", "name": "Is it a replacement for a professional penetration test?", "acceptedAnswer": {"@type": "Answer", "text": "No. It catches the common, high-impact mistakes in code you can see, and it labels anything that lives in dashboards or hosting settings as Unverified with the exact thing to check. For apps that hold money or sensitive data, a human pentest is still worth it."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Exploitless home"><img src="assets/mark.svg" alt="" width="22" height="22">exploitless</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#checks">Checks</a>
+      <a href="#tools">Supported tools</a>
+      <a class="keep" href="guide/">Docs</a>
+      <a class="keep" href="https://github.com/Deepshah0308/exploitless">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Find the holes in your AI-built app before someone else does</h1>
+        <p class="lede">Exploitless is a free skill for Claude Code, Codex, Cursor and ten more coding agents. It maps your app, checks it against 115 real attacks, proves every finding with a file and a line, then fixes them in order of danger.</p>
+        <div class="install">
+          <code id="cmd"><span class="p">$ </span>npx skills add Deepshah0308/exploitless</code>
+          <button class="copy" type="button" data-copy="npx skills add Deepshah0308/exploitless" aria-label="Copy install command">Copy</button>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-quiet" href="guide/">Read the install guide</a>
+          <span class="alt">or <a href="guide/#web-builders">use it in Lovable or Bolt</a></span>
+        </div>
+      </div>
+
+      <figure class="report" aria-label="Example Exploitless audit report">
+        <div class="report-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">audit: acme-invoices</span></div>
+        <p class="report-meta">Mapped <strong>41 routes</strong>, 6 edge functions, 2 webhooks. <strong>7 findings</strong>, 2 critical.</p>
+        <ol class="findings">
+          <li><span class="sev crit">Critical</span><span><span class="what">Stripe webhook accepts unsigned events</span><span class="where">app/api/stripe/webhook/route.ts:12<span class="cid">PAY-03</span></span></span></li>
+          <li><span class="sev crit">Critical</span><span><span class="what">Row level security off on invoices</span><span class="where">supabase/migrations/0003_invoices.sql:1<span class="cid">ACC-05</span></span></span></li>
+          <li class="open"><span class="sev high">High</span><span><span class="what">Any signed-in user can read any invoice</span><span class="where">app/api/invoices/[id]/route.ts:9<span class="cid">ACC-02</span></span></span></li>
+          <li><span class="sev high">High</span><span><span class="what">Login code can be guessed, no attempt limit</span><span class="where">supabase/functions/verify-otp/index.ts:22<span class="cid">AUTH-02</span></span></span></li>
+          <li><span class="sev med">Medium</span><span><span class="what">Chat endpoint has no per-user quota</span><span class="where">app/api/chat/route.ts:5<span class="cid">AI-06</span></span></span></li>
+        </ol>
+        <div class="detail">
+          <p><b>How it's exploited:</b> change <code>/invoices/1041</code> to <code>/invoices/1042</code> and you get another customer's invoice.</p>
+<pre class="code" aria-label="Vulnerable code"><span>const invoice = await db.invoice.findUnique({</span><span class="ln-bad">  <span class="mark">where: { id: params.id },</span></span><span>});</span></pre>
+<pre class="code" aria-label="Fix"><span class="ln-del">-  where: { id: params.id },</span><span class="ln-add">+  // SECURITY: owner scope, blocks IDOR</span><span class="ln-add">+  where: { id: params.id, userId: session.user.id },</span></pre>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="tools" id="tools">
+    <div class="wrap">
+      <p>Runs in</p>
+      <ul>
+        <li>Claude Code</li><li>Codex</li><li>Cursor</li><li>GitHub Copilot</li><li>Gemini CLI</li><li>OpenClaw</li><li>Hermes Agent</li><li>Cline</li><li>OpenCode</li><li>Kiro</li><li>Windsurf</li><li>Lovable</li><li>Bolt</li><li>v0</li><li>Replit</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section" id="checks">
+    <div class="wrap split">
+      <div>
+        <h2>What an attacker tries first on a vibe-coded app</h2>
+        <p class="intro">These take minutes and need no special tools. Exploitless looks for every one of them in your code, under its real vulnerability name, plus 101 more.</p>
+      </div>
+      <div>
+        <ul class="moves">
+          <li><span class="try">Types /admin into the address bar</span><span class="cls">Unprotected admin route</span><span class="id">ACC-01</span></li>
+          <li><span class="try">Changes the account ID in the URL</span><span class="cls">IDOR, broken access control</span><span class="id">ACC-02</span></li>
+          <li><span class="try">Finds your API key in dev tools</span><span class="cls">Secret key shipped to the browser</span><span class="id">PLT-01</span></li>
+          <li><span class="try">Edits the price to $0.01</span><span class="cls">Server trusts the client's price</span><span class="id">PAY-01</span></li>
+          <li><span class="try">Orders −1 items</span><span class="cls">No server-side range check</span><span class="id">PAY-02</span></li>
+          <li><span class="try">Fakes the "payment succeeded" request</span><span class="cls">Unverified payment webhook</span><span class="id">PAY-03</span></li>
+          <li><span class="try">Redeems one coupon 100 times at once</span><span class="cls">Redemption race condition</span><span class="id">PAY-04</span></li>
+          <li><span class="try">Signs up with role: "admin"</span><span class="cls">Mass assignment</span><span class="id">ACC-04</span></li>
+          <li><span class="try">Guesses the 6-digit login code</span><span class="cls">OTP brute force</span><span class="id">AUTH-02</span></li>
+          <li><span class="try">Tells the support bot to issue a refund</span><span class="cls">Prompt injection with real powers</span><span class="id">AI-01</span></li>
+          <li><span class="try">Puts a script in their username</span><span class="cls">Stored XSS</span><span class="id">INJ-03</span></li>
+          <li><span class="try">Uploads selfie.jpg.php</span><span class="cls">Executable file upload</span><span class="id">UPL-01</span></li>
+          <li><span class="try">Searches your git history for passwords</span><span class="cls">Secrets committed to the repo</span><span class="id">PLT-02</span></li>
+          <li><span class="try">Types DROP TABLE users into a search box</span><span class="cls">SQL injection</span><span class="id">INJ-01</span></li>
+        </ul>
+        <p class="moves-more">And the harder ones: JWT algorithm confusion, SAML bypass, GraphQL batch brute force, request smuggling, cache poisoning, Unicode account takeover, WebSocket hijacking. <a href="https://github.com/Deepshah0308/exploitless/tree/main/references">Read all 115 checks</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>How a run goes</h2>
+      <p class="intro">Ask your agent to run an Exploitless audit. It works through four phases and stops before changing anything risky.</p>
+      <ol class="steps">
+        <li><h3>Map</h3><p>Stack, auth, database, payments, storage, AI providers, every route and webhook, and which secrets reach the browser.</p></li>
+        <li><h3>Audit</h3><p>Loads five checklists one at a time and searches your code with the exact patterns each check lists.</p></li>
+        <li><h3>Report</h3><p>A table sorted by severity. Every row has a file, a line and how it's exploited. Leaked keys come first with rotation steps.</p></li>
+        <li><h3>Fix</h3><p>Critical first, one category at a time, with your build and tests run after each. Guards get a SECURITY comment so later AI edits keep them.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>115 checks in five checklists</h2>
+        <p class="intro">Each check says what the hole is, how it gets exploited, what to search for in code and the exact secure pattern for Next.js, Supabase, Firebase, Stripe and common backends.</p>
+      </div>
+      <table class="cover">
+        <thead><tr><th scope="col">Checklist</th><th scope="col">Checks</th><th scope="col">Covers</th></tr></thead>
+        <tbody>
+          <tr><td>Auth and access</td><td class="n">34</td><td class="t">Admin routes, IDOR, Supabase RLS, Firebase rules, OTP, JWT, OAuth, SAML, sessions, tenants, WebSockets</td></tr>
+          <tr><td>Platform</td><td class="n">29</td><td class="t">Leaked keys, rate limits, CORS, headers, debug endpoints, dependencies, smuggling, cache poisoning</td></tr>
+          <tr><td>Injection and uploads</td><td class="n">22</td><td class="t">SQL, NoSQL, XSS, SSRF, path traversal, XXE, ReDoS, prototype pollution, file uploads</td></tr>
+          <tr><td>Payments and logic</td><td class="n">15</td><td class="t">Price tampering, webhooks, coupons, races, quotas, refunds, trial farming</td></tr>
+          <tr><td>AI and LLM</td><td class="n">15</td><td class="t">Prompt injection, RAG leaks, model keys in the browser, cost abuse, agent and MCP permissions</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td class="n">115</td><td></td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Rules it won't break</h2>
+      <p class="intro">Security tools that cry wolf or break production get uninstalled. These rules keep Exploitless trustworthy.</p>
+      <ul class="rules">
+        <li><b>Evidence or it didn't happen</b><span>No file and line, no finding. Anything it can't confirm from code is marked Unverified, with the exact setting to check.</span></li>
+        <li><b>Rotate first</b><span>A leaked key stays leaked after you delete it from code. You get the list of keys to rotate before anything else.</span></li>
+        <li><b>Never prints a secret</b><span>Keys are referred to by name and location, never by value, in reports, commits and tests.</span></li>
+        <li><b>Asks before anything irreversible</b><span>Database migrations, auth provider changes, git history rewrites and production config wait for your yes.</span></li>
+        <li><b>Never fixes by switching security off</b><span>No disabling row level security, CSRF checks, signatures or tests to make a build pass.</span></li>
+        <li><b>Honest about the hosting layer</b><span>DDoS, request smuggling and DNS problems get fixed where your config lives and flagged where it doesn't.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details><summary>Is my vibe-coded app secure?</summary><p>Probably not yet. Apps built with AI tools tend to ship with the same few holes: secret keys in the browser bundle, tables without row level security, unverified payment webhooks, prices trusted from the browser and API routes that never check who is calling. Exploitless checks for those and 110 more.</p></details>
+        <details><summary>Which tools does it work with?</summary><p>It's a standard Agent Skill, so it runs natively in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenClaw, Hermes Agent, Cline, OpenCode and Kiro. Windsurf gets a workflow file. Lovable, Bolt, v0, Replit and Base44 get a compact version you paste into their skills or project instructions.</p></details>
+        <details><summary>Does it send my code anywhere?</summary><p>No. It's instructions and checklists. Your own agent reads your code wherever you already run it. No server, no account, no telemetry.</p></details>
+        <details><summary>Will it break my app?</summary><p>It fixes one category at a time, runs your build and tests after each, makes the smallest correct change and asks before migrations, auth changes or history rewrites.</p></details>
+        <details><summary>Does this replace a penetration test?</summary><p>No. It catches the common, high-impact mistakes in code it can see. For apps holding money or sensitive data, a human pentest is still worth paying for, and an Exploitless pass first makes it cheaper.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closer">
+    <div class="wrap">
+      <h2>Run it before you launch, not after the tweet</h2>
+      <div>
+        <div class="install">
+          <code><span class="p">$ </span>npx skills add Deepshah0308/exploitless</code>
+          <button class="copy" type="button" data-copy="npx skills add Deepshah0308/exploitless" aria-label="Copy install command">Copy</button>
+        </div>
+        <div class="hero-actions"><a class="btn btn-ink" href="https://github.com/Deepshah0308/exploitless">Star on GitHub</a><a class="btn btn-quiet" href="guide/">Install guide</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Exploitless is MIT licensed and free forever.</span>
+    <span><a href="guide/">Docs</a> &nbsp; <a href="https://github.com/Deepshah0308/exploitless">GitHub</a> &nbsp; <a href="https://github.com/Deepshah0308/exploitless/issues/new/choose">Suggest a check</a></span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(b.dataset.copy).then(function () {
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

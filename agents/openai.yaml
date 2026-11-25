@@ -1,0 +1,6 @@
+interface:
+  display_name: "Exploitless"
+  short_description: "Security audit + fix for vibe-coded apps (115 checks)"
+  default_prompt: "Run an Exploitless security audit on this app: map it, audit it, report findings by severity, then fix Critical first."
+policy:
+  allow_implicit_invocation: true

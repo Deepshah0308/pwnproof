@@ -1,0 +1,19 @@
+name: False positive or wrong fix
+description: A finding that wasn't real, or a fix that broke something
+labels: ["false positive"]
+body:
+  - type: input
+    id: check
+    attributes: { label: Check ID, placeholder: "e.g. ACC-02" }
+    validations: { required: true }
+  - type: input
+    id: agent
+    attributes: { label: Agent and model, placeholder: "e.g. Claude Code, Codex, Cursor" }
+  - type: textarea
+    id: code
+    attributes: { label: The code that was flagged or changed, description: Remove any secrets first., render: text }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why it's safe, or what broke }
+    validations: { required: true }

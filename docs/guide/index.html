@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install and use Exploitless — Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenClaw, Hermes, Lovable, Bolt</title>
+<meta name="description" content="How to install the Exploitless security audit skill in Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, OpenClaw, Hermes Agent, Cline, Windsurf, Lovable, Bolt, v0 and Replit, and how to run an audit, read the report and fix findings.">
+<link rel="canonical" href="https://Deepshah0308.github.io/exploitless/guide/">
+<meta name="theme-color" content="#eef1f5">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Install and use Exploitless, the security audit skill for vibe-coded apps">
+<meta property="og:description" content="One command for Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenClaw and Hermes. Paste-in version for Lovable, Bolt, v0 and Replit.">
+<meta property="og:url" content="https://Deepshah0308.github.io/exploitless/guide/">
+<meta property="og:image" content="https://Deepshah0308.github.io/exploitless/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Install and use Exploitless",
+  "description": "Install the Exploitless security audit skill in any AI coding agent and run an audit.",
+  "about": "Security audit of vibe-coded and AI-built web apps",
+  "url": "https://Deepshah0308.github.io/exploitless/guide/"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#doc">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Exploitless home"><img src="../assets/mark.svg" alt="" width="22" height="22">exploitless</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="../#checks">Checks</a>
+      <a href="../#tools">Supported tools</a>
+      <a class="keep" href="./" aria-current="page">Docs</a>
+      <a class="keep" href="https://github.com/Deepshah0308/exploitless">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap guide">
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#quick">Quick install</a></li>
+      <li><a href="#per-tool">Install per tool</a></li>
+      <li><a href="#web-builders">Lovable, Bolt, v0, Replit</a></li>
+      <li><a href="#run">Run an audit</a></li>
+      <li><a href="#report">Read the report</a></li>
+      <li><a href="#fix">How fixing works</a></li>
+      <li><a href="#modes">Smaller runs</a></li>
+      <li><a href="#update">Update and remove</a></li>
+      <li><a href="#trouble">Troubleshooting</a></li>
+    </ol>
+  </nav>
+
+  <article class="doc" id="doc">
+    <h1>Install and use Exploitless</h1>
+    <p class="lede">Exploitless is a folder of instructions (a <code>SKILL.md</code> plus five checklists) that your coding agent loads when you ask for a security audit. Installing it means copying that folder to where your agent looks for skills. It takes under a minute.</p>
+
+    <h2 id="quick">Quick install</h2>
+    <p>The <code>skills</code> CLI detects which agents you have and installs into each of them:</p>
+<pre><code>npx skills add Deepshah0308/exploitless</code></pre>
+    <p>Or clone the repo and use the installer, which does the same thing without npm:</p>
+<pre><code>git clone https://github.com/Deepshah0308/exploitless.git
+cd exploitless
+./install.sh                <span class="c"># every agent found on this machine</span>
+./install.sh claude codex   <span class="c"># only these agents</span>
+./install.sh --project      <span class="c"># into the current project (commit it so your team gets it)</span></code></pre>
+    <p>On Windows, run <code>.\install.ps1</code> in PowerShell with the same arguments. Restart your agent after installing so it picks up the new skill.</p>
+
+    <h2 id="per-tool">Install per tool</h2>
+    <p>If you'd rather copy the folder yourself, these are the locations each agent reads. Copy <code>SKILL.md</code> and the <code>references</code> folder into a folder named <code>exploitless</code> there.</p>
+    <table>
+      <thead><tr><th scope="col">Agent</th><th scope="col">User-wide</th><th scope="col">Per project</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code</td><td><code>~/.claude/skills/</code></td><td><code>.claude/skills/</code></td></tr>
+        <tr><td>OpenAI Codex</td><td><code>~/.agents/skills/</code></td><td><code>.agents/skills/</code></td></tr>
+        <tr><td>Cursor</td><td><code>~/.cursor/skills/</code></td><td><code>.cursor/skills/</code></td></tr>
+        <tr><td>GitHub Copilot</td><td><code>~/.copilot/skills/</code></td><td><code>.github/skills/</code></td></tr>
+        <tr><td>Gemini CLI</td><td><code>~/.gemini/skills/</code></td><td><code>.gemini/skills/</code></td></tr>
+        <tr><td>OpenClaw</td><td><code>~/.openclaw/skills/</code></td><td><code>skills/</code> in the workspace</td></tr>
+        <tr><td>Hermes Agent</td><td><code>~/.hermes/skills/security/</code></td><td>user-wide only</td></tr>
+        <tr><td>Cline</td><td><code>~/.cline/skills/</code></td><td><code>.cline/skills/</code></td></tr>
+        <tr><td>OpenCode</td><td><code>~/.config/opencode/skills/</code></td><td><code>.opencode/skills/</code></td></tr>
+        <tr><td>Kiro</td><td><code>~/.kiro/skills/</code></td><td><code>.kiro/skills/</code></td></tr>
+      </tbody>
+    </table>
+    <h3>Tool-specific commands</h3>
+<pre><code><span class="c"># OpenClaw</span>
+openclaw skills install git:Deepshah0308/exploitless
+
+<span class="c"># Hermes Agent (from the cloned repo)</span>
+./install.sh hermes</code></pre>
+    <h3>Windsurf and rule-based setups</h3>
+    <p>Install the skill into the project with <code>./install.sh --project agents</code>, then add the matching adapter from the repo's <code>adapters</code> folder:</p>
+    <ul>
+      <li>Windsurf: copy <code>adapters/windsurf/exploitless.md</code> to <code>.windsurf/workflows/</code>, then type <code>/exploitless</code> in Cascade.</li>
+      <li>Copilot prompt file: copy <code>adapters/copilot/exploitless.prompt.md</code> to <code>.github/prompts/</code>, then type <code>/exploitless</code> in Copilot Chat.</li>
+      <li>Cursor rule: copy <code>adapters/cursor/exploitless.mdc</code> to <code>.cursor/rules/</code>.</li>
+      <li>Anything that reads <code>AGENTS.md</code>: append <code>adapters/agents-md/AGENTS.snippet.md</code>. It also adds standing security rules for every future change.</li>
+    </ul>
+
+    <h2 id="web-builders">Lovable, Bolt, v0 and Replit</h2>
+    <p>Browser-based builders don't read skill folders from your repo, so they get Exploitless Lite: one file with the rules, the four phases and the 42 checks that matter most for apps built on Supabase, Firebase and Stripe. It's about 6,700 characters, under Lovable's 10,000-character limit.</p>
+    <ol>
+      <li>Open <a href="https://github.com/Deepshah0308/exploitless/blob/main/adapters/web-builders/exploitless-lite.md">exploitless-lite.md</a> and copy all of it.</li>
+      <li>Paste it into the builder:
+        <ul>
+          <li><b>Lovable:</b> workspace Settings, Skills, Add. Or Project settings, Instructions.</li>
+          <li><b>Bolt:</b> Account settings, Skills. Or Project settings, Knowledge.</li>
+          <li><b>v0:</b> the project's Instructions.</li>
+          <li><b>Replit:</b> save it as <code>replit.md</code> in the project root.</li>
+        </ul>
+      </li>
+      <li>Ask: <code>Run an Exploitless security audit on this app and show me the findings before fixing anything.</code></li>
+    </ol>
+    <p class="note">If your Lovable or Bolt project syncs to GitHub, clone it and run the full 115-check skill with Claude Code, Codex or Cursor as well. It reads migrations and edge functions the builder's agent may not look at.</p>
+
+    <h2 id="run">Run an audit</h2>
+    <p>Open your project in the agent and ask in plain words. Any of these work:</p>
+<pre><code>Run an Exploitless security audit on this app.
+
+Audit this app for security vulnerabilities before I launch, then fix them.
+
+/exploitless   <span class="c"># Claude Code and Codex ($exploitless) let you call it by name</span></code></pre>
+    <p>The agent works through four phases:</p>
+    <ol>
+      <li><b>Map.</b> It reads your config, routes and migrations and shows you the stack, auth, data, payments, storage, AI providers, every entry point and which env vars reach the browser.</li>
+      <li><b>Audit.</b> It loads the five checklists one at a time, starting with platform and secrets, and searches your code with the patterns each check lists, then reads the code around every hit to confirm it.</li>
+      <li><b>Report.</b> It shows the findings table and stops to ask before fixing, unless you said "audit and fix".</li>
+      <li><b>Fix.</b> Critical first, one category at a time, running your build and tests after each.</li>
+    </ol>
+
+    <h2 id="report">Read the report</h2>
+    <p>The report has up to five parts, in this order:</p>
+    <ol>
+      <li><b>Rotate now.</b> Only if a secret leaked: each key, where it leaked and where to rotate it. Do this first. Deleting a key from code doesn't un-leak it.</li>
+      <li><b>Summary.</b> Counts by severity and the three most dangerous issues.</li>
+      <li><b>Findings.</b> One row per issue:</li>
+    </ol>
+    <table>
+      <thead><tr><th scope="col">Severity</th><th scope="col">Finding</th><th scope="col">Location</th><th scope="col">How it's exploited</th></tr></thead>
+      <tbody>
+        <tr><td>Critical</td><td>PAY-03 webhook not signature-verified</td><td><code>app/api/stripe/webhook/route.ts:12</code></td><td>Anyone can POST a fake "payment completed" event and get Pro free</td></tr>
+        <tr><td>High</td><td>ACC-02 invoice readable by ID</td><td><code>app/api/invoices/[id]/route.ts:9</code></td><td>Change the ID in the URL to read another customer's invoice</td></tr>
+        <tr><td>Medium</td><td>PLT-07 no clickjacking protection, Unverified</td><td>hosting config</td><td>Check with <code>curl -sI</code> that <code>frame-ancestors</code> is set</td></tr>
+      </tbody>
+    </table>
+    <ol start="4">
+      <li><b>Clean areas.</b> What was checked and came up empty.</li>
+      <li><b>Plan.</b> The fix order and anything that needs your approval.</li>
+    </ol>
+    <p><b>Unverified</b> means the agent couldn't confirm it from code, usually because the setting lives in a dashboard (Supabase, Firebase, Vercel, Cloudflare). Each one comes with the exact thing to check.</p>
+    <p>Severity, briefly: <b>Critical</b> means anyone can take over accounts, read everyone's data, get paid features free or use your keys. <b>High</b> needs a small precondition like an account. <b>Medium</b> needs chaining or has limited impact. <b>Low</b> is hardening.</p>
+
+    <h2 id="fix">How fixing works</h2>
+    <ul>
+      <li>It makes the smallest correct change and prefers built-in protections: Supabase row level security, Firebase rules, Stripe signature verification, your auth library's session helpers.</li>
+      <li>It asks before database migrations (enabling row level security without policies can lock your app out), auth provider changes, git history rewrites and production config.</li>
+      <li>It never fixes something by turning a security control off.</li>
+      <li>Every guard it adds or confirms gets a comment like <code>// SECURITY: owner scope, blocks IDOR</code>. AI edits tend to delete code they don't understand, and the comment tells future agents why it's there.</li>
+      <li>It ends with a fix log: what changed, which files, how it was verified and what's left for you, like rotating keys or flipping a dashboard setting.</li>
+    </ul>
+
+    <h2 id="modes">Smaller runs</h2>
+<pre><code>Quick Exploitless scan of this app.            <span class="c"># only the 35 highest-yield checks</span>
+Use Exploitless to check just the payment flow. <span class="c"># one area, same evidence rules</span>
+Exploitless audit, report only, don't change anything.</code></pre>
+
+    <h2 id="update">Update and remove</h2>
+<pre><code>npx skills update                              <span class="c"># if you installed with the skills CLI</span>
+cd exploitless &amp;&amp; git pull &amp;&amp; ./install.sh    <span class="c"># if you used the installer</span>
+./install.sh --uninstall claude codex           <span class="c"># remove from specific agents</span></code></pre>
+
+    <h2 id="trouble">Troubleshooting</h2>
+    <h3>The agent doesn't use the skill</h3>
+    <p>Restart the agent after installing, and name it in the request: "Run an Exploitless audit". In Claude Code check that <code>~/.claude/skills/exploitless/SKILL.md</code> exists. In Codex type <code>/skills</code> to see what loaded.</p>
+    <h3>The audit stops partway on a big codebase</h3>
+    <p>Run it one checklist at a time: "Exploitless audit, platform checklist only", then auth and access, and so on.</p>
+    <h3>A finding looks wrong</h3>
+    <p>Ask the agent to show the exact code it based the finding on. If it can't, it isn't a finding. Please <a href="https://github.com/Deepshah0308/exploitless/issues/new/choose">open an issue</a> with the pattern so the check can be tightened.</p>
+    <h3>I want a check that isn't there</h3>
+    <p>Open an issue with the "New check" template, or send a pull request adding an entry in the same four-part format: What, Exploit, Detect, Fix.</p>
+  </article>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Exploitless is MIT licensed and free forever.</span>
+    <span><a href="../">Home</a> &nbsp; <a href="https://github.com/Deepshah0308/exploitless">GitHub</a> &nbsp; <a href="https://github.com/Deepshah0308/exploitless/issues/new/choose">Suggest a check</a></span>
+  </div>
+</footer>
+</body>
+</html>
