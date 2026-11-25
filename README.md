@@ -6,20 +6,20 @@
 
 <p align="center">
   <b>Security audit and fix skill for vibe-coded apps.</b><br>
-  115 checks. Every finding proven with a file and a line. Fixed Critical-first.<br>
+  116 checks. Every finding proven with a file and a line. Fixed Critical-first.<br>
   Works in Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenClaw, Hermes Agent, Lovable, Bolt and more.
 </p>
 
 <p align="center">
   <a href="https://Deepshah0308.github.io/exploitless/">Website</a> ·
   <a href="https://Deepshah0308.github.io/exploitless/guide/">Install guide</a> ·
-  <a href="references/">All 115 checks</a> ·
+  <a href="references/">All 116 checks</a> ·
   <a href="examples/sample-report.md">Sample report</a>
 </p>
 
 <p align="center">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111827">
-  <img alt="115 security checks" src="https://img.shields.io/badge/checks-115-111827">
+  <img alt="116 security checks" src="https://img.shields.io/badge/checks-116-111827">
   <img alt="Agent Skills standard" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-111827">
   <a href="https://github.com/Deepshah0308/exploitless/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Deepshah0308/exploitless?style=flat&color=111827"></a>
 </p>
@@ -39,7 +39,7 @@ Then ask your agent: **"Run an Exploitless security audit on this app."**
 ## What it does
 
 1. **Maps the app.** Stack, auth, database, payments, storage, AI providers, every route, server action, edge function and webhook, and which env vars reach the browser.
-2. **Audits it against 115 checks.** Each check comes with literal search patterns (file globs, function names, env-var prefixes, dangerous APIs). The agent searches your code, then reads the surrounding code to confirm every hit.
+2. **Audits it against 116 checks.** Each check comes with literal search patterns (file globs, function names, env-var prefixes, dangerous APIs). The agent searches your code, then reads the surrounding code to confirm every hit.
 3. **Reports findings in one table.** Severity, finding, location (`file:line`), how it's exploited, and the fix. Anything it can't confirm from code is labelled **Unverified**, with the exact setting to check.
 4. **Fixes them in severity order.** Critical → Low, one category at a time, with your build and tests run after each.
 
@@ -158,7 +158,7 @@ It doesn't replace a professional penetration test for apps that hold money or s
 ```
 exploitless/
 ├── SKILL.md                      # workflow, operating rules, severity guide, fix protocol
-├── references/                   # the 115 checks, loaded one file at a time during the audit
+├── references/                   # the 116 checks, loaded one file at a time during the audit
 │   ├── checklist-platform.md
 │   ├── checklist-auth-access.md
 │   ├── checklist-payments-logic.md

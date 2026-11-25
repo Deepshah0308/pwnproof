@@ -17,4 +17,4 @@ Run an Exploitless security audit on this app. Map it, audit it against every ch
 show me the findings table sorted by severity, and wait for my OK before fixing.
 ```
 
-**Your code is on GitHub?** Pull the repo locally and run the full 115-check skill with Claude Code, Codex, Cursor or any agent in the main README. It catches more than Lite.
+**Your code is on GitHub?** Pull the repo locally and run the full 116-check skill with Claude Code, Codex, Cursor or any agent in the main README. It catches more than Lite.

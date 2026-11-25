@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="EXmBMFmrjJqCyRQx7gsOfe4yddmDp4-9BAah3Mztwz8">
 <title>Exploitless — free security audit skill for vibe-coded apps (Claude Code, Codex, Cursor, Lovable)</title>
-<meta name="description" content="Exploitless is a free, open-source AI agent skill that audits apps built with Claude Code, Codex, Cursor, Lovable, Bolt and v0 for security vulnerabilities: 115 checks for IDOR, leaked API keys, Supabase RLS, Stripe webhooks, prompt injection and more. Then it fixes them.">
+<meta name="description" content="Exploitless is a free, open-source AI agent skill that audits apps built with Claude Code, Codex, Cursor, Lovable, Bolt and v0 for security vulnerabilities: 116 checks for IDOR, leaked API keys, Supabase RLS, Stripe webhooks, prompt injection and more. Then it fixes them.">
 <link rel="canonical" href="https://Deepshah0308.github.io/exploitless/">
 <meta name="theme-color" content="#eef1f5">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Exploitless — find the holes in your AI-built app before someone else does">
-<meta property="og:description" content="Free agent skill: 115 security checks for vibe-coded apps, every finding proven with a file and line, fixed Critical-first. Works in Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenClaw, Hermes, Lovable and Bolt.">
+<meta property="og:description" content="Free agent skill: 116 security checks for vibe-coded apps, every finding proven with a file and line, fixed Critical-first. Works in Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenClaw, Hermes, Lovable and Bolt.">
 <meta property="og:url" content="https://Deepshah0308.github.io/exploitless/">
 <meta property="og:image" content="https://Deepshah0308.github.io/exploitless/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
   "name": "Exploitless",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS, Linux, Windows",
-  "description": "Open-source agent skill that audits vibe-coded and AI-built web apps for security vulnerabilities with 115 evidence-backed checks and fixes them in severity order.",
+  "description": "Open-source agent skill that audits vibe-coded and AI-built web apps for security vulnerabilities with 116 evidence-backed checks and fixes them in severity order.",
   "url": "https://Deepshah0308.github.io/exploitless/",
   "codeRepository": "https://github.com/Deepshah0308/exploitless",
   "license": "https://opensource.org/licenses/MIT",
@@ -68,7 +68,7 @@
     <div class="wrap">
       <div>
         <h1>Find the holes in your AI-built app before someone else does</h1>
-        <p class="lede">Exploitless is a free skill for Claude Code, Codex, Cursor and ten more coding agents. It maps your app, checks it against 115 real attacks, proves every finding with a file and a line, then fixes them in order of danger.</p>
+        <p class="lede">Exploitless is a free skill for Claude Code, Codex, Cursor and ten more coding agents. It maps your app, checks it against 116 real attacks, proves every finding with a file and a line, then fixes them in order of danger.</p>
         <div class="install">
           <code id="cmd"><span class="p">$ </span>npx skills add Deepshah0308/exploitless</code>
           <button class="copy" type="button" data-copy="npx skills add Deepshah0308/exploitless" aria-label="Copy install command">Copy</button>
@@ -130,7 +130,7 @@
           <li><span class="try">Searches your git history for passwords</span><span class="cls">Secrets committed to the repo</span><span class="id">PLT-02</span></li>
           <li><span class="try">Types DROP TABLE users into a search box</span><span class="cls">SQL injection</span><span class="id">INJ-01</span></li>
         </ul>
-        <p class="moves-more">And the harder ones: JWT algorithm confusion, SAML bypass, GraphQL batch brute force, request smuggling, cache poisoning, Unicode account takeover, WebSocket hijacking. <a href="https://github.com/Deepshah0308/exploitless/tree/main/references">Read all 115 checks</a></p>
+        <p class="moves-more">And the harder ones: JWT algorithm confusion, SAML bypass, GraphQL batch brute force, request smuggling, cache poisoning, Unicode account takeover, WebSocket hijacking. <a href="https://github.com/Deepshah0308/exploitless/tree/main/references">Read all 116 checks</a></p>
       </div>
     </div>
   </section>
@@ -151,19 +151,19 @@
   <section class="section">
     <div class="wrap split">
       <div>
-        <h2>115 checks in five checklists</h2>
+        <h2>116 checks in five checklists</h2>
         <p class="intro">Each check says what the hole is, how it gets exploited, what to search for in code and the exact secure pattern for Next.js, Supabase, Firebase, Stripe and common backends.</p>
       </div>
       <table class="cover">
         <thead><tr><th scope="col">Checklist</th><th scope="col">Checks</th><th scope="col">Covers</th></tr></thead>
         <tbody>
-          <tr><td>Auth and access</td><td class="n">34</td><td class="t">Admin routes, IDOR, Supabase RLS, Firebase rules, OTP, JWT, OAuth, SAML, sessions, tenants, WebSockets</td></tr>
+          <tr><td>Auth and access</td><td class="n">35</td><td class="t">Admin routes, IDOR, Supabase RLS, Firebase rules, OTP, JWT, OAuth, SAML, sessions, tenants, WebSockets</td></tr>
           <tr><td>Platform</td><td class="n">29</td><td class="t">Leaked keys, rate limits, CORS, headers, debug endpoints, dependencies, smuggling, cache poisoning</td></tr>
           <tr><td>Injection and uploads</td><td class="n">22</td><td class="t">SQL, NoSQL, XSS, SSRF, path traversal, XXE, ReDoS, prototype pollution, file uploads</td></tr>
           <tr><td>Payments and logic</td><td class="n">15</td><td class="t">Price tampering, webhooks, coupons, races, quotas, refunds, trial farming</td></tr>
           <tr><td>AI and LLM</td><td class="n">15</td><td class="t">Prompt injection, RAG leaks, model keys in the browser, cost abuse, agent and MCP permissions</td></tr>
         </tbody>
-        <tfoot><tr><td>Total</td><td class="n">115</td><td></td></tr></tfoot>
+        <tfoot><tr><td>Total</td><td class="n">116</td><td></td></tr></tfoot>
       </table>
     </div>
   </section>
