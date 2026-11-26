@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 — 2026-11-26
+
+- Renamed from Exploitless to Pwnproof to avoid confusion with exploitless.eu, an unrelated vulnerability management service. The skill is now `pwnproof`, the repo is `Deepshah0308/pwnproof` and the site is at deepshah0308.github.io/pwnproof. Reinstall to pick up the new name (`./install.sh`); remove the old copy from your agents' skill folders.
+
 ## 1.1.0 — 2026-11-25
 
 - New check ACC-16: deleted data still readable when soft deletes aren't enforced on every read path (116 checks).

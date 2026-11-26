@@ -1,5 +1,5 @@
 name: New check
-description: Suggest a vulnerability Exploitless should look for
+description: Suggest a vulnerability Pwnproof should look for
 labels: ["new check"]
 body:
   - type: input

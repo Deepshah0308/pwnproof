@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install and use Exploitless — Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenClaw, Hermes, Lovable, Bolt</title>
-<meta name="description" content="How to install the Exploitless security audit skill in Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, OpenClaw, Hermes Agent, Cline, Windsurf, Lovable, Bolt, v0 and Replit, and how to run an audit, read the report and fix findings.">
-<link rel="canonical" href="https://Deepshah0308.github.io/exploitless/guide/">
+<title>Install and use Pwnproof — Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenClaw, Hermes, Lovable, Bolt</title>
+<meta name="description" content="How to install the Pwnproof security audit skill in Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, OpenClaw, Hermes Agent, Cline, Windsurf, Lovable, Bolt, v0 and Replit, and how to run an audit, read the report and fix findings.">
+<link rel="canonical" href="https://Deepshah0308.github.io/pwnproof/guide/">
 <meta name="theme-color" content="#eef1f5">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Install and use Exploitless, the security audit skill for vibe-coded apps">
+<meta property="og:title" content="Install and use Pwnproof, the security audit skill for vibe-coded apps">
 <meta property="og:description" content="One command for Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenClaw and Hermes. Paste-in version for Lovable, Bolt, v0 and Replit.">
-<meta property="og:url" content="https://Deepshah0308.github.io/exploitless/guide/">
-<meta property="og:image" content="https://Deepshah0308.github.io/exploitless/assets/og.png">
+<meta property="og:url" content="https://Deepshah0308.github.io/pwnproof/guide/">
+<meta property="og:image" content="https://Deepshah0308.github.io/pwnproof/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,10 +22,10 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Install and use Exploitless",
-  "description": "Install the Exploitless security audit skill in any AI coding agent and run an audit.",
+  "headline": "Install and use Pwnproof",
+  "description": "Install the Pwnproof security audit skill in any AI coding agent and run an audit.",
   "about": "Security audit of vibe-coded and AI-built web apps",
-  "url": "https://Deepshah0308.github.io/exploitless/guide/"
+  "url": "https://Deepshah0308.github.io/pwnproof/guide/"
 }
 </script>
 </head>
@@ -34,12 +34,12 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="../" aria-label="Exploitless home"><img src="../assets/mark.svg" alt="" width="22" height="22">exploitless</a>
+    <a class="brand" href="../" aria-label="Pwnproof home"><img src="../assets/mark.svg" alt="" width="22" height="22">pwnproof</a>
     <nav class="nav-links" aria-label="Main">
       <a href="../#checks">Checks</a>
       <a href="../#tools">Supported tools</a>
       <a class="keep" href="./" aria-current="page">Docs</a>
-      <a class="keep" href="https://github.com/Deepshah0308/exploitless">GitHub</a>
+      <a class="keep" href="https://github.com/Deepshah0308/pwnproof">GitHub</a>
     </nav>
   </div>
 </header>
@@ -61,22 +61,22 @@
   </nav>
 
   <article class="doc" id="doc">
-    <h1>Install and use Exploitless</h1>
-    <p class="lede">Exploitless is a folder of instructions (a <code>SKILL.md</code> plus five checklists) that your coding agent loads when you ask for a security audit. Installing it means copying that folder to where your agent looks for skills. It takes under a minute.</p>
+    <h1>Install and use Pwnproof</h1>
+    <p class="lede">Pwnproof is a folder of instructions (a <code>SKILL.md</code> plus five checklists) that your coding agent loads when you ask for a security audit. Installing it means copying that folder to where your agent looks for skills. It takes under a minute.</p>
 
     <h2 id="quick">Quick install</h2>
     <p>The <code>skills</code> CLI detects which agents you have and installs into each of them:</p>
-<pre><code>npx skills add Deepshah0308/exploitless</code></pre>
+<pre><code>npx skills add Deepshah0308/pwnproof</code></pre>
     <p>Or clone the repo and use the installer, which does the same thing without npm:</p>
-<pre><code>git clone https://github.com/Deepshah0308/exploitless.git
-cd exploitless
+<pre><code>git clone https://github.com/Deepshah0308/pwnproof.git
+cd pwnproof
 ./install.sh                <span class="c"># every agent found on this machine</span>
 ./install.sh claude codex   <span class="c"># only these agents</span>
 ./install.sh --project      <span class="c"># into the current project (commit it so your team gets it)</span></code></pre>
     <p>On Windows, run <code>.\install.ps1</code> in PowerShell with the same arguments. Restart your agent after installing so it picks up the new skill.</p>
 
     <h2 id="per-tool">Install per tool</h2>
-    <p>If you'd rather copy the folder yourself, these are the locations each agent reads. Copy <code>SKILL.md</code> and the <code>references</code> folder into a folder named <code>exploitless</code> there.</p>
+    <p>If you'd rather copy the folder yourself, these are the locations each agent reads. Copy <code>SKILL.md</code> and the <code>references</code> folder into a folder named <code>pwnproof</code> there.</p>
     <table>
       <thead><tr><th scope="col">Agent</th><th scope="col">User-wide</th><th scope="col">Per project</th></tr></thead>
       <tbody>
@@ -94,23 +94,23 @@ cd exploitless
     </table>
     <h3>Tool-specific commands</h3>
 <pre><code><span class="c"># OpenClaw</span>
-openclaw skills install git:Deepshah0308/exploitless
+openclaw skills install git:Deepshah0308/pwnproof
 
 <span class="c"># Hermes Agent (from the cloned repo)</span>
 ./install.sh hermes</code></pre>
     <h3>Windsurf and rule-based setups</h3>
     <p>Install the skill into the project with <code>./install.sh --project agents</code>, then add the matching adapter from the repo's <code>adapters</code> folder:</p>
     <ul>
-      <li>Windsurf: copy <code>adapters/windsurf/exploitless.md</code> to <code>.windsurf/workflows/</code>, then type <code>/exploitless</code> in Cascade.</li>
-      <li>Copilot prompt file: copy <code>adapters/copilot/exploitless.prompt.md</code> to <code>.github/prompts/</code>, then type <code>/exploitless</code> in Copilot Chat.</li>
-      <li>Cursor rule: copy <code>adapters/cursor/exploitless.mdc</code> to <code>.cursor/rules/</code>.</li>
+      <li>Windsurf: copy <code>adapters/windsurf/pwnproof.md</code> to <code>.windsurf/workflows/</code>, then type <code>/pwnproof</code> in Cascade.</li>
+      <li>Copilot prompt file: copy <code>adapters/copilot/pwnproof.prompt.md</code> to <code>.github/prompts/</code>, then type <code>/pwnproof</code> in Copilot Chat.</li>
+      <li>Cursor rule: copy <code>adapters/cursor/pwnproof.mdc</code> to <code>.cursor/rules/</code>.</li>
       <li>Anything that reads <code>AGENTS.md</code>: append <code>adapters/agents-md/AGENTS.snippet.md</code>. It also adds standing security rules for every future change.</li>
     </ul>
 
     <h2 id="web-builders">Lovable, Bolt, v0 and Replit</h2>
-    <p>Browser-based builders don't read skill folders from your repo, so they get Exploitless Lite: one file with the rules, the four phases and the 42 checks that matter most for apps built on Supabase, Firebase and Stripe. It's about 6,700 characters, under Lovable's 10,000-character limit.</p>
+    <p>Browser-based builders don't read skill folders from your repo, so they get Pwnproof Lite: one file with the rules, the four phases and the 42 checks that matter most for apps built on Supabase, Firebase and Stripe. It's about 6,700 characters, under Lovable's 10,000-character limit.</p>
     <ol>
-      <li>Open <a href="https://github.com/Deepshah0308/exploitless/blob/main/adapters/web-builders/exploitless-lite.md">exploitless-lite.md</a> and copy all of it.</li>
+      <li>Open <a href="https://github.com/Deepshah0308/pwnproof/blob/main/adapters/web-builders/pwnproof-lite.md">pwnproof-lite.md</a> and copy all of it.</li>
       <li>Paste it into the builder:
         <ul>
           <li><b>Lovable:</b> workspace Settings, Skills, Add. Or Project settings, Instructions.</li>
@@ -119,17 +119,17 @@ openclaw skills install git:Deepshah0308/exploitless
           <li><b>Replit:</b> save it as <code>replit.md</code> in the project root.</li>
         </ul>
       </li>
-      <li>Ask: <code>Run an Exploitless security audit on this app and show me the findings before fixing anything.</code></li>
+      <li>Ask: <code>Run an Pwnproof security audit on this app and show me the findings before fixing anything.</code></li>
     </ol>
     <p class="note">If your Lovable or Bolt project syncs to GitHub, clone it and run the full 116-check skill with Claude Code, Codex or Cursor as well. It reads migrations and edge functions the builder's agent may not look at.</p>
 
     <h2 id="run">Run an audit</h2>
     <p>Open your project in the agent and ask in plain words. Any of these work:</p>
-<pre><code>Run an Exploitless security audit on this app.
+<pre><code>Run an Pwnproof security audit on this app.
 
 Audit this app for security vulnerabilities before I launch, then fix them.
 
-/exploitless   <span class="c"># Claude Code and Codex ($exploitless) let you call it by name</span></code></pre>
+/pwnproof   <span class="c"># Claude Code and Codex ($pwnproof) let you call it by name</span></code></pre>
     <p>The agent works through four phases:</p>
     <ol>
       <li><b>Map.</b> It reads your config, routes and migrations and shows you the stack, auth, data, payments, storage, AI providers, every entry point and which env vars reach the browser.</li>
@@ -170,22 +170,22 @@ Audit this app for security vulnerabilities before I launch, then fix them.
     </ul>
 
     <h2 id="modes">Smaller runs</h2>
-<pre><code>Quick Exploitless scan of this app.            <span class="c"># only the 35 highest-yield checks</span>
-Use Exploitless to check just the payment flow. <span class="c"># one area, same evidence rules</span>
-Exploitless audit, report only, don't change anything.</code></pre>
+<pre><code>Quick Pwnproof scan of this app.            <span class="c"># only the 35 highest-yield checks</span>
+Use Pwnproof to check just the payment flow. <span class="c"># one area, same evidence rules</span>
+Pwnproof audit, report only, don't change anything.</code></pre>
 
     <h2 id="update">Update and remove</h2>
 <pre><code>npx skills update                              <span class="c"># if you installed with the skills CLI</span>
-cd exploitless &amp;&amp; git pull &amp;&amp; ./install.sh    <span class="c"># if you used the installer</span>
+cd pwnproof &amp;&amp; git pull &amp;&amp; ./install.sh    <span class="c"># if you used the installer</span>
 ./install.sh --uninstall claude codex           <span class="c"># remove from specific agents</span></code></pre>
 
     <h2 id="trouble">Troubleshooting</h2>
     <h3>The agent doesn't use the skill</h3>
-    <p>Restart the agent after installing, and name it in the request: "Run an Exploitless audit". In Claude Code check that <code>~/.claude/skills/exploitless/SKILL.md</code> exists. In Codex type <code>/skills</code> to see what loaded.</p>
+    <p>Restart the agent after installing, and name it in the request: "Run an Pwnproof audit". In Claude Code check that <code>~/.claude/skills/pwnproof/SKILL.md</code> exists. In Codex type <code>/skills</code> to see what loaded.</p>
     <h3>The audit stops partway on a big codebase</h3>
-    <p>Run it one checklist at a time: "Exploitless audit, platform checklist only", then auth and access, and so on.</p>
+    <p>Run it one checklist at a time: "Pwnproof audit, platform checklist only", then auth and access, and so on.</p>
     <h3>A finding looks wrong</h3>
-    <p>Ask the agent to show the exact code it based the finding on. If it can't, it isn't a finding. Please <a href="https://github.com/Deepshah0308/exploitless/issues/new/choose">open an issue</a> with the pattern so the check can be tightened.</p>
+    <p>Ask the agent to show the exact code it based the finding on. If it can't, it isn't a finding. Please <a href="https://github.com/Deepshah0308/pwnproof/issues/new/choose">open an issue</a> with the pattern so the check can be tightened.</p>
     <h3>I want a check that isn't there</h3>
     <p>Open an issue with the "New check" template, or send a pull request adding an entry in the same four-part format: What, Exploit, Detect, Fix.</p>
   </article>
@@ -193,8 +193,8 @@ cd exploitless &amp;&amp; git pull &amp;&amp; ./install.sh    <span class="c"># 
 
 <footer class="foot">
   <div class="wrap">
-    <span>Exploitless is MIT licensed and free forever.</span>
-    <span><a href="../">Home</a> &nbsp; <a href="https://github.com/Deepshah0308/exploitless">GitHub</a> &nbsp; <a href="https://github.com/Deepshah0308/exploitless/issues/new/choose">Suggest a check</a></span>
+    <span>Pwnproof is MIT licensed and free forever.</span>
+    <span><a href="../">Home</a> &nbsp; <a href="https://github.com/Deepshah0308/pwnproof">GitHub</a> &nbsp; <a href="https://github.com/Deepshah0308/pwnproof/issues/new/choose">Suggest a check</a></span>
   </div>
 </footer>
 </body>

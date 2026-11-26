@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Exploitless installer — copies the skill (SKILL.md + references/) into the
+# Pwnproof installer — copies the skill (SKILL.md + references/) into the
 # skills folder of each AI coding agent you choose. Touches nothing else.
 #
 #   ./install.sh                     # auto: every agent found on this machine
@@ -9,7 +9,7 @@
 #   ./install.sh --uninstall claude  # remove from an agent
 set -euo pipefail
 
-NAME="exploitless"
+NAME="pwnproof"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SCOPE="user"; ACTION="install"; TARGETS=()
 
@@ -49,7 +49,7 @@ while [ $# -gt 0 ]; do
   esac; shift
 done
 
-[ -f "$SRC/SKILL.md" ] || { say "error: run this from the exploitless repo (SKILL.md not found)"; exit 1; }
+[ -f "$SRC/SKILL.md" ] || { say "error: run this from the pwnproof repo (SKILL.md not found)"; exit 1; }
 
 if [ ${#TARGETS[@]} -eq 0 ]; then
   if [ "$SCOPE" = "project" ]; then TARGETS=(agents claude)
@@ -81,5 +81,5 @@ for t in "${TARGETS[@]}"; do
 done
 
 if [ "$ACTION" = "install" ]; then
-  say ""; say "Done. Restart your agent, then ask: \"Run an Exploitless security audit on this app.\""
+  say ""; say "Done. Restart your agent, then ask: \"Run an Pwnproof security audit on this app.\""
 fi

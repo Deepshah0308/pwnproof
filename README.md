@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://Deepshah0308.github.io/exploitless/"><img src="docs/assets/og.png" alt="Exploitless: find the holes in your AI-built app first. Example audit report with critical, high and medium findings, each with a file and line." width="840"></a>
+  <a href="https://Deepshah0308.github.io/pwnproof/"><img src="docs/assets/og.png" alt="Pwnproof: find the holes in your AI-built app first. Example audit report with critical, high and medium findings, each with a file and line." width="840"></a>
 </p>
 
-<h1 align="center">Exploitless</h1>
+<h1 align="center">Pwnproof</h1>
 
 <p align="center">
   <b>Security audit and fix skill for vibe-coded apps.</b><br>
@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://Deepshah0308.github.io/exploitless/">Website</a> ·
-  <a href="https://Deepshah0308.github.io/exploitless/guide/">Install guide</a> ·
+  <a href="https://Deepshah0308.github.io/pwnproof/">Website</a> ·
+  <a href="https://Deepshah0308.github.io/pwnproof/guide/">Install guide</a> ·
   <a href="references/">All 116 checks</a> ·
   <a href="examples/sample-report.md">Sample report</a>
 </p>
@@ -21,20 +21,20 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111827">
   <img alt="116 security checks" src="https://img.shields.io/badge/checks-116-111827">
   <img alt="Agent Skills standard" src="https://img.shields.io/badge/Agent%20Skills-SKILL.md-111827">
-  <a href="https://github.com/Deepshah0308/exploitless/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Deepshah0308/exploitless?style=flat&color=111827"></a>
+  <a href="https://github.com/Deepshah0308/pwnproof/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Deepshah0308/pwnproof?style=flat&color=111827"></a>
 </p>
 
 ---
 
 You built an app with AI in a weekend. It works. But AI coding tools ship the same security holes again and again: **secret keys in the browser bundle, Supabase tables with row level security off, Stripe webhooks nobody verifies, prices taken from the browser, and API routes that never check who's calling.**
 
-Exploitless is a free, open-source [Agent Skill](https://agentskills.io) that makes your coding agent audit your app like an attacker would, then fix what it finds without breaking anything.
+Pwnproof is a free, open-source [Agent Skill](https://agentskills.io) that makes your coding agent audit your app like an attacker would, then fix what it finds without breaking anything.
 
 ```bash
-npx skills add Deepshah0308/exploitless
+npx skills add Deepshah0308/pwnproof
 ```
 
-Then ask your agent: **"Run an Exploitless security audit on this app."**
+Then ask your agent: **"Run an Pwnproof security audit on this app."**
 
 ## What it does
 
@@ -91,7 +91,7 @@ Every check has four parts: **what it is · how it's exploited · how to detect 
 ### One command (recommended)
 
 ```bash
-npx skills add Deepshah0308/exploitless
+npx skills add Deepshah0308/pwnproof
 ```
 
 The [`skills` CLI](https://github.com/vercel-labs/skills) detects your agents and installs into each.
@@ -99,7 +99,7 @@ The [`skills` CLI](https://github.com/vercel-labs/skills) detects your agents an
 ### Installer script
 
 ```bash
-git clone https://github.com/Deepshah0308/exploitless.git && cd exploitless
+git clone https://github.com/Deepshah0308/pwnproof.git && cd pwnproof
 ./install.sh                 # every agent found on this machine
 ./install.sh claude codex    # specific agents
 ./install.sh --project       # into the current project (commit it for your team)
@@ -116,22 +116,22 @@ Windows: `.\install.ps1` with the same arguments.
 | **Cursor** | `./install.sh cursor` | `~/.cursor/skills/` or `.cursor/skills/` |
 | **GitHub Copilot** | `./install.sh copilot` | `~/.copilot/skills/` or `.github/skills/` |
 | **Gemini CLI** | `./install.sh gemini` | `~/.gemini/skills/` |
-| **OpenClaw** | `openclaw skills install git:Deepshah0308/exploitless` | `~/.openclaw/skills/` or workspace `skills/` |
+| **OpenClaw** | `openclaw skills install git:Deepshah0308/pwnproof` | `~/.openclaw/skills/` or workspace `skills/` |
 | **Hermes Agent** | `./install.sh hermes` | `~/.hermes/skills/security/` |
 | **Cline · OpenCode · Kiro** | `./install.sh cline` (or `opencode`, `kiro`) | their `skills/` folder |
-| **Windsurf** | skill + [workflow adapter](adapters/windsurf/exploitless.md) | `.windsurf/workflows/` |
-| **Lovable · Bolt · v0 · Replit · Base44** | paste [Exploitless Lite](adapters/web-builders/exploitless-lite.md) | Skills / project instructions ([how](adapters/web-builders/README.md)) |
+| **Windsurf** | skill + [workflow adapter](adapters/windsurf/pwnproof.md) | `.windsurf/workflows/` |
+| **Lovable · Bolt · v0 · Replit · Base44** | paste [Pwnproof Lite](adapters/web-builders/pwnproof-lite.md) | Skills / project instructions ([how](adapters/web-builders/README.md)) |
 
-Full instructions: **[install guide](https://Deepshah0308.github.io/exploitless/guide/)**.
+Full instructions: **[install guide](https://Deepshah0308.github.io/pwnproof/guide/)**.
 
 ## Use
 
 ```text
-Run an Exploitless security audit on this app.
+Run an Pwnproof security audit on this app.
 Audit this app for security vulnerabilities before I launch, then fix them.
-Quick Exploitless scan.                              (35 highest-yield checks)
-Use Exploitless to check just the payment flow.
-Exploitless audit, report only, don't change anything.
+Quick Pwnproof scan.                              (35 highest-yield checks)
+Use Pwnproof to check just the payment flow.
+Pwnproof audit, report only, don't change anything.
 ```
 
 ## Rules it won't break
@@ -149,14 +149,14 @@ Exploitless audit, report only, don't change anything.
 
 AI coding tools made it possible to ship a SaaS in a weekend. They didn't make it safe. The same mistakes show up in app after app: a `service_role` key in a `NEXT_PUBLIC_` variable, `using (true)` on every RLS policy, a webhook that trusts whatever JSON arrives. They're easy to find if you know where to look, and attackers do.
 
-Exploitless packages what a security reviewer would check into a skill your own agent can run, so you can find the holes before launch instead of after someone tweets about them.
+Pwnproof packages what a security reviewer would check into a skill your own agent can run, so you can find the holes before launch instead of after someone tweets about them.
 
 It doesn't replace a professional penetration test for apps that hold money or sensitive data. It catches the common, high-impact mistakes, and makes that pentest cheaper.
 
 ## Repo layout
 
 ```
-exploitless/
+pwnproof/
 ├── SKILL.md                      # workflow, operating rules, severity guide, fix protocol
 ├── references/                   # the 116 checks, loaded one file at a time during the audit
 │   ├── checklist-platform.md
@@ -175,7 +175,7 @@ exploitless/
 
 New checks are the most valuable contribution. Use the four-part format (What · Exploit · Detect · Fix), with detection patterns an agent can actually run. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-If Exploitless found something real in your app, a ⭐ helps other builders find it too.
+If Pwnproof found something real in your app, a ⭐ helps other builders find it too.
 
 ## License
 

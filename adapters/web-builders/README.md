@@ -1,10 +1,10 @@
-# Exploitless for Lovable, Bolt, v0, Replit and Base44
+# Pwnproof for Lovable, Bolt, v0, Replit and Base44
 
-Browser-based builders don't read skill folders from your repo, so they get **Exploitless Lite** (`exploitless-lite.md`, about 6.7k characters, under Lovable's 10k-character instructions limit). It keeps the rules, the four phases and the 42 highest-yield checks for AI-built apps.
+Browser-based builders don't read skill folders from your repo, so they get **Pwnproof Lite** (`pwnproof-lite.md`, about 6.7k characters, under Lovable's 10k-character instructions limit). It keeps the rules, the four phases and the 42 highest-yield checks for AI-built apps.
 
-| Builder | Where to paste `exploitless-lite.md` |
+| Builder | Where to paste `pwnproof-lite.md` |
 |---|---|
-| **Lovable** | Workspace **Settings → Skills → Add** (name: `exploitless`, description: first line of the file), or **Project settings → Instructions/Knowledge** |
+| **Lovable** | Workspace **Settings → Skills → Add** (name: `pwnproof`, description: first line of the file), or **Project settings → Instructions/Knowledge** |
 | **Bolt.new** | **Account settings → Skills** (new skill), or **Project settings → Knowledge → Project instructions** |
 | **v0** | Project **Instructions** / Rules |
 | **Replit Agent** | Commit as `replit.md` (or append to it) in the project root |
@@ -13,7 +13,7 @@ Browser-based builders don't read skill folders from your repo, so they get **Ex
 Then send this prompt:
 
 ```
-Run an Exploitless security audit on this app. Map it, audit it against every check,
+Run an Pwnproof security audit on this app. Map it, audit it against every check,
 show me the findings table sorted by severity, and wait for my OK before fixing.
 ```
 

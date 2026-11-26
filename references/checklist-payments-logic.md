@@ -1,6 +1,6 @@
 # Checklist — Payments & business logic
 
-Part of **Exploitless**. Load during Phase 2 if the app takes money, sells plans/credits, or has limits, coupons, referrals or refunds. Every entry: **What** · **Exploit** · **Detect** · **Fix**. ★ Quick = included in quick scans.
+Part of **Pwnproof**. Load during Phase 2 if the app takes money, sells plans/credits, or has limits, coupons, referrals or refunds. Every entry: **What** · **Exploit** · **Detect** · **Fix**. ★ Quick = included in quick scans.
 
 Golden rule for this file: **the server computes every number that involves money or entitlement, from its own database, and grants access only from verified payment events.**
 

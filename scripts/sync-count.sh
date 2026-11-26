@@ -10,7 +10,7 @@ total=$(( $(n auth-access) + $(n platform) + $(n injection-uploads) + $(n paymen
 # agents/openai.yaml always says "(N checks)"; it is the source of the old number.
 old=$(grep -oE '[0-9]+ checks' agents/openai.yaml | grep -oE '[0-9]+')
 
-files="README.md SKILL.md agents/openai.yaml adapters/web-builders/README.md adapters/web-builders/exploitless-lite.md docs/index.html docs/guide/index.html"
+files="README.md SKILL.md agents/openai.yaml adapters/web-builders/README.md adapters/web-builders/pwnproof-lite.md docs/index.html docs/guide/index.html"
 [ "$old" = "$total" ] || perl -pi -e "s/\\b$old\\b/$total/g" $files
 
 # Per-checklist rows in the site's coverage table.

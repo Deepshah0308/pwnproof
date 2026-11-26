@@ -1,9 +1,9 @@
 <!-- Paste into your project's AGENTS.md (Codex, Cursor, Jules, Amp, OpenCode, Hermes, Zed and others read it). -->
 
-## Security audits (Exploitless)
+## Security audits (Pwnproof)
 
 When asked to audit, secure, harden or check this app for vulnerabilities, follow
-`.agents/skills/exploitless/SKILL.md` and its `references/` checklists: Map → Audit → Report → Fix.
+`.agents/skills/pwnproof/SKILL.md` and its `references/` checklists: Map → Audit → Report → Fix.
 
 Standing security rules for every change in this repo:
 - Never trust the browser for prices, quantities, roles, user IDs, plans or file types; recompute and authorize on the server.

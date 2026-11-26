@@ -1,6 +1,6 @@
 # Checklist — AI & LLM features
 
-Part of **Exploitless**. Load during Phase 2 if the app calls a model provider (OpenAI, Anthropic, Google, Mistral, Groq, OpenRouter, Vercel AI SDK, LangChain, LlamaIndex), has chatbots, agents, RAG, AI tools or MCP servers. Every entry: **What** · **Exploit** · **Detect** · **Fix**. ★ Quick = included in quick scans.
+Part of **Pwnproof**. Load during Phase 2 if the app calls a model provider (OpenAI, Anthropic, Google, Mistral, Groq, OpenRouter, Vercel AI SDK, LangChain, LlamaIndex), has chatbots, agents, RAG, AI tools or MCP servers. Every entry: **What** · **Exploit** · **Detect** · **Fix**. ★ Quick = included in quick scans.
 
 Golden rule for this file: **the model is an untrusted user with a very persuasive voice.** Anything it can do, an attacker can make it do. Put authorization in code around the model, not in the prompt.
 

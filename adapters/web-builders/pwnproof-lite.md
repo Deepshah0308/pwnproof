@@ -1,4 +1,4 @@
-# Exploitless Lite — security audit & fix (for Lovable, Bolt, v0, Replit, Base44)
+# Pwnproof Lite — security audit & fix (for Lovable, Bolt, v0, Replit, Base44)
 
 Use when asked to audit, secure, harden, pentest or "check for vulnerabilities" in this app, or before publishing.
 
@@ -73,4 +73,4 @@ Use when asked to audit, secure, harden, pentest or "check for vulnerabilities" 
 41. Cron/internal endpoints callable without a secret.
 42. No audit log for admin and money-moving actions; secrets or PII in logs.
 
-Full 116-check version with detection patterns: https://github.com/Deepshah0308/exploitless
+Full 116-check version with detection patterns: https://github.com/Deepshah0308/pwnproof

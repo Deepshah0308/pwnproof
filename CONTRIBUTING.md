@@ -1,4 +1,4 @@
-# Contributing to Exploitless
+# Contributing to Pwnproof
 
 Thanks for helping make AI-built apps safer. The most useful contributions are **new checks**, **sharper detection patterns** and **reports of false positives**.
 
@@ -18,7 +18,7 @@ Thanks for helping make AI-built apps safer. The most useful contributions are *
 3. Mark it `★ Quick` only if it's high-impact and common in AI-built apps.
 4. If it's mainly infrastructure (proxy, CDN, DNS), say what to check in project config and what's hosting-layer only.
 5. Run `scripts/sync-count.sh`. It recounts the checks and updates every place that states the number (README, SKILL.md, site, adapters, badge). The social image doesn't contain the number, so it never needs redrawing.
-6. If the check belongs in the compact web-builder version, add one line to `adapters/web-builders/exploitless-lite.md` (keep it under 10,000 characters).
+6. If the check belongs in the compact web-builder version, add one line to `adapters/web-builders/pwnproof-lite.md` (keep it under 10,000 characters).
 
 ## Ground rules
 

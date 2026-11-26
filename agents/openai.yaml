@@ -1,6 +1,6 @@
 interface:
-  display_name: "Exploitless"
+  display_name: "Pwnproof"
   short_description: "Security audit + fix for vibe-coded apps (116 checks)"
-  default_prompt: "Run an Exploitless security audit on this app: map it, audit it, report findings by severity, then fix Critical first."
+  default_prompt: "Run an Pwnproof security audit on this app: map it, audit it, report findings by severity, then fix Critical first."
 policy:
   allow_implicit_invocation: true

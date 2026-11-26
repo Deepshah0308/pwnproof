@@ -1,6 +1,6 @@
 # Checklist — Authentication, sessions & access control
 
-Part of **Exploitless**. Load during Phase 2. Every entry: **What** · **Exploit** · **Detect** · **Fix**. ★ Quick = included in quick scans.
+Part of **Pwnproof**. Load during Phase 2. Every entry: **What** · **Exploit** · **Detect** · **Fix**. ★ Quick = included in quick scans.
 
 Golden rule for this file: **the browser decides nothing.** Hiding a button is UX, not security. Every server entry point must (1) identify the caller from a server-verified session, (2) check they may act on *this* record, (3) validate input.
 

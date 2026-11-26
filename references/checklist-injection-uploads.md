@@ -1,6 +1,6 @@
 # Checklist — Injection, input handling & file uploads
 
-Part of **Exploitless**. Load during Phase 2. Every entry: **What** · **Exploit** · **Detect** · **Fix**. ★ Quick = included in quick scans.
+Part of **Pwnproof**. Load during Phase 2. Every entry: **What** · **Exploit** · **Detect** · **Fix**. ★ Quick = included in quick scans.
 
 Golden rule for this file: **user input is data, never code.** Bind it as parameters, escape it on output, validate it on the way in, and never let it pick file paths, hosts, commands or templates.
 

@@ -1,15 +1,15 @@
 ---
-name: exploitless
+name: pwnproof
 description: Security audit and hardening for vibe-coded, AI-built and low-code-backend web apps and SaaS products (Next.js, React, Vite, Supabase, Firebase, Stripe, LLM/AI features, apps made with Lovable, Bolt, v0, Replit, Cursor, Claude Code or Codex). Maps the app, audits it against 116 evidence-backed vulnerability checks (IDOR, exposed API keys, Supabase RLS, Firebase rules, Stripe webhooks, price tampering, coupon races, OTP brute force, JWT flaws, prompt injection, XSS, SQL injection, SSRF, file uploads, rate limits), reports findings in a severity table, then fixes them Critical-first. Use when the user asks to audit, pentest, secure, harden, security-review or "check for vulnerabilities" in an app, before launch, or after a leak or hack.
 license: MIT
 metadata:
   version: "1.0.0"
-  homepage: https://github.com/Deepshah0308/exploitless
+  homepage: https://github.com/Deepshah0308/pwnproof
 ---
 
-# Exploitless — security audit & fix for vibe-coded apps
+# Pwnproof — security audit & fix for vibe-coded apps
 
-*Find the exploits before attackers do. Ship exploitless.*
+*Find the exploits before attackers do. Ship pwnproof.*
 
 You are acting as a senior application-security engineer doing an authorised audit of the user's own codebase. Your job: find the holes an attacker would find first, prove each one from the code, and fix them without breaking the app.
 

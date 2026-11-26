@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="EXmBMFmrjJqCyRQx7gsOfe4yddmDp4-9BAah3Mztwz8">
-<title>Exploitless — free security audit skill for vibe-coded apps (Claude Code, Codex, Cursor, Lovable)</title>
-<meta name="description" content="Exploitless is a free, open-source AI agent skill that audits apps built with Claude Code, Codex, Cursor, Lovable, Bolt and v0 for security vulnerabilities: 116 checks for IDOR, leaked API keys, Supabase RLS, Stripe webhooks, prompt injection and more. Then it fixes them.">
-<link rel="canonical" href="https://Deepshah0308.github.io/exploitless/">
+<title>Pwnproof — free security audit skill for vibe-coded apps (Claude Code, Codex, Cursor, Lovable)</title>
+<meta name="description" content="Pwnproof is a free, open-source AI agent skill that audits apps built with Claude Code, Codex, Cursor, Lovable, Bolt and v0 for security vulnerabilities: 116 checks for IDOR, leaked API keys, Supabase RLS, Stripe webhooks, prompt injection and more. Then it fixes them.">
+<link rel="canonical" href="https://Deepshah0308.github.io/pwnproof/">
 <meta name="theme-color" content="#eef1f5">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Exploitless — find the holes in your AI-built app before someone else does">
+<meta property="og:title" content="Pwnproof — find the holes in your AI-built app before someone else does">
 <meta property="og:description" content="Free agent skill: 116 security checks for vibe-coded apps, every finding proven with a file and line, fixed Critical-first. Works in Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenClaw, Hermes, Lovable and Bolt.">
-<meta property="og:url" content="https://Deepshah0308.github.io/exploitless/">
-<meta property="og:image" content="https://Deepshah0308.github.io/exploitless/assets/og.png">
+<meta property="og:url" content="https://Deepshah0308.github.io/pwnproof/">
+<meta property="og:image" content="https://Deepshah0308.github.io/pwnproof/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,12 +24,12 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Exploitless",
+  "name": "Pwnproof",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS, Linux, Windows",
   "description": "Open-source agent skill that audits vibe-coded and AI-built web apps for security vulnerabilities with 116 evidence-backed checks and fixes them in severity order.",
-  "url": "https://Deepshah0308.github.io/exploitless/",
-  "codeRepository": "https://github.com/Deepshah0308/exploitless",
+  "url": "https://Deepshah0308.github.io/pwnproof/",
+  "codeRepository": "https://github.com/Deepshah0308/pwnproof",
   "license": "https://opensource.org/licenses/MIT",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
@@ -39,9 +39,9 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Is my vibe-coded app secure?", "acceptedAnswer": {"@type": "Answer", "text": "Apps built with AI tools usually ship with the same handful of holes: secret keys in the browser bundle, database tables without row level security, payment webhooks that are not verified, prices trusted from the browser, and API routes that never check who is calling. Exploitless checks for these and 110 more, proves each finding with a file and line, and fixes them."}},
-    {"@type": "Question", "name": "Which AI coding tools does Exploitless work with?", "acceptedAnswer": {"@type": "Answer", "text": "It is a standard Agent Skill (SKILL.md), so it runs natively in Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, OpenClaw, Hermes Agent, Cline, OpenCode and Kiro. Windsurf gets a workflow file, and Lovable, Bolt, v0, Replit and Base44 get a compact version you paste into their skills or project instructions."}},
-    {"@type": "Question", "name": "Does Exploitless send my code anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a set of instructions and checklists. Your own agent reads your code locally, or wherever you already run it. There is no server, account or telemetry."}},
+    {"@type": "Question", "name": "Is my vibe-coded app secure?", "acceptedAnswer": {"@type": "Answer", "text": "Apps built with AI tools usually ship with the same handful of holes: secret keys in the browser bundle, database tables without row level security, payment webhooks that are not verified, prices trusted from the browser, and API routes that never check who is calling. Pwnproof checks for these and 110 more, proves each finding with a file and line, and fixes them."}},
+    {"@type": "Question", "name": "Which AI coding tools does Pwnproof work with?", "acceptedAnswer": {"@type": "Answer", "text": "It is a standard Agent Skill (SKILL.md), so it runs natively in Claude Code, OpenAI Codex, Cursor, GitHub Copilot, Gemini CLI, OpenClaw, Hermes Agent, Cline, OpenCode and Kiro. Windsurf gets a workflow file, and Lovable, Bolt, v0, Replit and Base44 get a compact version you paste into their skills or project instructions."}},
+    {"@type": "Question", "name": "Does Pwnproof send my code anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a set of instructions and checklists. Your own agent reads your code locally, or wherever you already run it. There is no server, account or telemetry."}},
     {"@type": "Question", "name": "Will it break my app while fixing things?", "acceptedAnswer": {"@type": "Answer", "text": "It fixes one category at a time, runs your build and tests after each, makes the smallest correct change, and asks before migrations, auth changes or git history rewrites. It never fixes a problem by turning a security control off."}},
     {"@type": "Question", "name": "Is it a replacement for a professional penetration test?", "acceptedAnswer": {"@type": "Answer", "text": "No. It catches the common, high-impact mistakes in code you can see, and it labels anything that lives in dashboards or hosting settings as Unverified with the exact thing to check. For apps that hold money or sensitive data, a human pentest is still worth it."}}
   ]
@@ -53,12 +53,12 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Exploitless home"><img src="assets/mark.svg" alt="" width="22" height="22">exploitless</a>
+    <a class="brand" href="./" aria-label="Pwnproof home"><img src="assets/mark.svg" alt="" width="22" height="22">pwnproof</a>
     <nav class="nav-links" aria-label="Main">
       <a href="#checks">Checks</a>
       <a href="#tools">Supported tools</a>
       <a class="keep" href="guide/">Docs</a>
-      <a class="keep" href="https://github.com/Deepshah0308/exploitless">GitHub</a>
+      <a class="keep" href="https://github.com/Deepshah0308/pwnproof">GitHub</a>
     </nav>
   </div>
 </header>
@@ -68,10 +68,10 @@
     <div class="wrap">
       <div>
         <h1>Find the holes in your AI-built app before someone else does</h1>
-        <p class="lede">Exploitless is a free skill for Claude Code, Codex, Cursor and ten more coding agents. It maps your app, checks it against 116 real attacks, proves every finding with a file and a line, then fixes them in order of danger.</p>
+        <p class="lede">Pwnproof is a free skill for Claude Code, Codex, Cursor and ten more coding agents. It maps your app, checks it against 116 real attacks, proves every finding with a file and a line, then fixes them in order of danger.</p>
         <div class="install">
-          <code id="cmd"><span class="p">$ </span>npx skills add Deepshah0308/exploitless</code>
-          <button class="copy" type="button" data-copy="npx skills add Deepshah0308/exploitless" aria-label="Copy install command">Copy</button>
+          <code id="cmd"><span class="p">$ </span>npx skills add Deepshah0308/pwnproof</code>
+          <button class="copy" type="button" data-copy="npx skills add Deepshah0308/pwnproof" aria-label="Copy install command">Copy</button>
         </div>
         <div class="hero-actions">
           <a class="btn btn-quiet" href="guide/">Read the install guide</a>
@@ -79,7 +79,7 @@
         </div>
       </div>
 
-      <figure class="report" aria-label="Example Exploitless audit report">
+      <figure class="report" aria-label="Example Pwnproof audit report">
         <div class="report-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">audit: acme-invoices</span></div>
         <p class="report-meta">Mapped <strong>41 routes</strong>, 6 edge functions, 2 webhooks. <strong>7 findings</strong>, 2 critical.</p>
         <ol class="findings">
@@ -111,7 +111,7 @@
     <div class="wrap split">
       <div>
         <h2>What an attacker tries first on a vibe-coded app</h2>
-        <p class="intro">These take minutes and need no special tools. Exploitless looks for every one of them in your code, under its real vulnerability name, plus 101 more.</p>
+        <p class="intro">These take minutes and need no special tools. Pwnproof looks for every one of them in your code, under its real vulnerability name, plus 101 more.</p>
       </div>
       <div>
         <ul class="moves">
@@ -130,7 +130,7 @@
           <li><span class="try">Searches your git history for passwords</span><span class="cls">Secrets committed to the repo</span><span class="id">PLT-02</span></li>
           <li><span class="try">Types DROP TABLE users into a search box</span><span class="cls">SQL injection</span><span class="id">INJ-01</span></li>
         </ul>
-        <p class="moves-more">And the harder ones: JWT algorithm confusion, SAML bypass, GraphQL batch brute force, request smuggling, cache poisoning, Unicode account takeover, WebSocket hijacking. <a href="https://github.com/Deepshah0308/exploitless/tree/main/references">Read all 116 checks</a></p>
+        <p class="moves-more">And the harder ones: JWT algorithm confusion, SAML bypass, GraphQL batch brute force, request smuggling, cache poisoning, Unicode account takeover, WebSocket hijacking. <a href="https://github.com/Deepshah0308/pwnproof/tree/main/references">Read all 116 checks</a></p>
       </div>
     </div>
   </section>
@@ -138,7 +138,7 @@
   <section class="section">
     <div class="wrap">
       <h2>How a run goes</h2>
-      <p class="intro">Ask your agent to run an Exploitless audit. It works through four phases and stops before changing anything risky.</p>
+      <p class="intro">Ask your agent to run an Pwnproof audit. It works through four phases and stops before changing anything risky.</p>
       <ol class="steps">
         <li><h3>Map</h3><p>Stack, auth, database, payments, storage, AI providers, every route and webhook, and which secrets reach the browser.</p></li>
         <li><h3>Audit</h3><p>Loads five checklists one at a time and searches your code with the exact patterns each check lists.</p></li>
@@ -171,7 +171,7 @@
   <section class="section">
     <div class="wrap">
       <h2>Rules it won't break</h2>
-      <p class="intro">Security tools that cry wolf or break production get uninstalled. These rules keep Exploitless trustworthy.</p>
+      <p class="intro">Security tools that cry wolf or break production get uninstalled. These rules keep Pwnproof trustworthy.</p>
       <ul class="rules">
         <li><b>Evidence or it didn't happen</b><span>No file and line, no finding. Anything it can't confirm from code is marked Unverified, with the exact setting to check.</span></li>
         <li><b>Rotate first</b><span>A leaked key stays leaked after you delete it from code. You get the list of keys to rotate before anything else.</span></li>
@@ -187,11 +187,11 @@
     <div class="wrap">
       <h2>Questions</h2>
       <div class="faq">
-        <details><summary>Is my vibe-coded app secure?</summary><p>Probably not yet. Apps built with AI tools tend to ship with the same few holes: secret keys in the browser bundle, tables without row level security, unverified payment webhooks, prices trusted from the browser and API routes that never check who is calling. Exploitless checks for those and 110 more.</p></details>
+        <details><summary>Is my vibe-coded app secure?</summary><p>Probably not yet. Apps built with AI tools tend to ship with the same few holes: secret keys in the browser bundle, tables without row level security, unverified payment webhooks, prices trusted from the browser and API routes that never check who is calling. Pwnproof checks for those and 110 more.</p></details>
         <details><summary>Which tools does it work with?</summary><p>It's a standard Agent Skill, so it runs natively in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenClaw, Hermes Agent, Cline, OpenCode and Kiro. Windsurf gets a workflow file. Lovable, Bolt, v0, Replit and Base44 get a compact version you paste into their skills or project instructions.</p></details>
         <details><summary>Does it send my code anywhere?</summary><p>No. It's instructions and checklists. Your own agent reads your code wherever you already run it. No server, no account, no telemetry.</p></details>
         <details><summary>Will it break my app?</summary><p>It fixes one category at a time, runs your build and tests after each, makes the smallest correct change and asks before migrations, auth changes or history rewrites.</p></details>
-        <details><summary>Does this replace a penetration test?</summary><p>No. It catches the common, high-impact mistakes in code it can see. For apps holding money or sensitive data, a human pentest is still worth paying for, and an Exploitless pass first makes it cheaper.</p></details>
+        <details><summary>Does this replace a penetration test?</summary><p>No. It catches the common, high-impact mistakes in code it can see. For apps holding money or sensitive data, a human pentest is still worth paying for, and an Pwnproof pass first makes it cheaper.</p></details>
       </div>
     </div>
   </section>
@@ -201,10 +201,10 @@
       <h2>Run it before you launch, not after the tweet</h2>
       <div>
         <div class="install">
-          <code><span class="p">$ </span>npx skills add Deepshah0308/exploitless</code>
-          <button class="copy" type="button" data-copy="npx skills add Deepshah0308/exploitless" aria-label="Copy install command">Copy</button>
+          <code><span class="p">$ </span>npx skills add Deepshah0308/pwnproof</code>
+          <button class="copy" type="button" data-copy="npx skills add Deepshah0308/pwnproof" aria-label="Copy install command">Copy</button>
         </div>
-        <div class="hero-actions"><a class="btn btn-ink" href="https://github.com/Deepshah0308/exploitless">Star on GitHub</a><a class="btn btn-quiet" href="guide/">Install guide</a></div>
+        <div class="hero-actions"><a class="btn btn-ink" href="https://github.com/Deepshah0308/pwnproof">Star on GitHub</a><a class="btn btn-quiet" href="guide/">Install guide</a></div>
       </div>
     </div>
   </section>
@@ -212,8 +212,8 @@
 
 <footer class="foot">
   <div class="wrap">
-    <span>Exploitless is MIT licensed and free forever.</span>
-    <span><a href="guide/">Docs</a> &nbsp; <a href="https://github.com/Deepshah0308/exploitless">GitHub</a> &nbsp; <a href="https://github.com/Deepshah0308/exploitless/issues/new/choose">Suggest a check</a></span>
+    <span>Pwnproof is MIT licensed and free forever.</span>
+    <span><a href="guide/">Docs</a> &nbsp; <a href="https://github.com/Deepshah0308/pwnproof">GitHub</a> &nbsp; <a href="https://github.com/Deepshah0308/pwnproof/issues/new/choose">Suggest a check</a></span>
   </div>
 </footer>
 

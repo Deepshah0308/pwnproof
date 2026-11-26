@@ -1,6 +1,6 @@
 # Checklist — Platform, secrets & hygiene
 
-Part of **Exploitless**. Load during Phase 2 (run this checklist first). Every entry: **What** · **Exploit** · **Detect** · **Fix**. ★ Quick = included in quick scans.
+Part of **Pwnproof**. Load during Phase 2 (run this checklist first). Every entry: **What** · **Exploit** · **Detect** · **Fix**. ★ Quick = included in quick scans.
 
 ---
 
