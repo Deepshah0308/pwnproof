@@ -119,13 +119,13 @@ openclaw skills install git:Deepshah0308/pwnproof
           <li><b>Replit:</b> save it as <code>replit.md</code> in the project root.</li>
         </ul>
       </li>
-      <li>Ask: <code>Run an Pwnproof security audit on this app and show me the findings before fixing anything.</code></li>
+      <li>Ask: <code>Run a Pwnproof security audit on this app and show me the findings before fixing anything.</code></li>
     </ol>
     <p class="note">If your Lovable or Bolt project syncs to GitHub, clone it and run the full 116-check skill with Claude Code, Codex or Cursor as well. It reads migrations and edge functions the builder's agent may not look at.</p>
 
     <h2 id="run">Run an audit</h2>
     <p>Open your project in the agent and ask in plain words. Any of these work:</p>
-<pre><code>Run an Pwnproof security audit on this app.
+<pre><code>Run a Pwnproof security audit on this app.
 
 Audit this app for security vulnerabilities before I launch, then fix them.
 
@@ -181,7 +181,7 @@ cd pwnproof &amp;&amp; git pull &amp;&amp; ./install.sh    <span class="c"># if 
 
     <h2 id="trouble">Troubleshooting</h2>
     <h3>The agent doesn't use the skill</h3>
-    <p>Restart the agent after installing, and name it in the request: "Run an Pwnproof audit". In Claude Code check that <code>~/.claude/skills/pwnproof/SKILL.md</code> exists. In Codex type <code>/skills</code> to see what loaded.</p>
+    <p>Restart the agent after installing, and name it in the request: "Run a Pwnproof audit". In Claude Code check that <code>~/.claude/skills/pwnproof/SKILL.md</code> exists. In Codex type <code>/skills</code> to see what loaded.</p>
     <h3>The audit stops partway on a big codebase</h3>
     <p>Run it one checklist at a time: "Pwnproof audit, platform checklist only", then auth and access, and so on.</p>
     <h3>A finding looks wrong</h3>

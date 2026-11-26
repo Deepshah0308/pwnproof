@@ -81,5 +81,5 @@ for t in "${TARGETS[@]}"; do
 done
 
 if [ "$ACTION" = "install" ]; then
-  say ""; say "Done. Restart your agent, then ask: \"Run an Pwnproof security audit on this app.\""
+  say ""; say "Done. Restart your agent, then ask: \"Run a Pwnproof security audit on this app.\""
 fi

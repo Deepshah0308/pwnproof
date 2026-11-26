@@ -34,7 +34,7 @@ Pwnproof is a free, open-source [Agent Skill](https://agentskills.io) that makes
 npx skills add Deepshah0308/pwnproof
 ```
 
-Then ask your agent: **"Run an Pwnproof security audit on this app."**
+Then ask your agent: **"Run a Pwnproof security audit on this app."**
 
 ## What it does
 
@@ -127,7 +127,7 @@ Full instructions: **[install guide](https://Deepshah0308.github.io/pwnproof/gui
 ## Use
 
 ```text
-Run an Pwnproof security audit on this app.
+Run a Pwnproof security audit on this app.
 Audit this app for security vulnerabilities before I launch, then fix them.
 Quick Pwnproof scan.                              (35 highest-yield checks)
 Use Pwnproof to check just the payment flow.

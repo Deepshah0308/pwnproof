@@ -1,6 +1,6 @@
 # Sample Pwnproof report
 
-This is what an Pwnproof audit produced for a fictional app, *acme-invoices*: a Next.js 15 app on Vercel with Supabase auth and Postgres, Stripe subscriptions and an AI chat assistant. Paths, lines and numbers are illustrative.
+This is what a Pwnproof audit produced for a fictional app, *acme-invoices*: a Next.js 15 app on Vercel with Supabase auth and Postgres, Stripe subscriptions and an AI chat assistant. Paths, lines and numbers are illustrative.
 
 ---
 

@@ -40,4 +40,4 @@ foreach ($t in $Targets) {
   Copy-Item "$Src\agents\*" "$dest\agents" -Force
   Write-Host "installed $t -> $dest"
 }
-if (-not $Uninstall) { Write-Host "`nDone. Restart your agent, then ask: `"Run an Pwnproof security audit on this app.`"" }
+if (-not $Uninstall) { Write-Host "`nDone. Restart your agent, then ask: `"Run a Pwnproof security audit on this app.`"" }

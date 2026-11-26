@@ -13,7 +13,7 @@ Browser-based builders don't read skill folders from your repo, so they get **Pw
 Then send this prompt:
 
 ```
-Run an Pwnproof security audit on this app. Map it, audit it against every check,
+Run a Pwnproof security audit on this app. Map it, audit it against every check,
 show me the findings table sorted by severity, and wait for my OK before fixing.
 ```
 
